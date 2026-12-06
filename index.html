@@ -1,19 +1,21 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bir Fincan Kahve &amp; Kitap</title>
+  <title>Esma Büyük | Sosyal Hizmet Öğrencisi</title>
   <style>
     :root {
-      --arka-plan: #f6efe6;
-      --ust-bant: #4a2c18;
+      --arka-plan: #f0f5fa;
+      --lacivert-koyu: #14284b;
+      --lacivert-orta: #1f3c6d;
+      --soft-mavi: #dce8f5;
+      --soft-mavi-kenar: #c2d6ec;
       --kart-bg: #ffffff;
-      --metin-ana: #2b1d14;
-      --metin-ikincil: #5c493d;
-      --vurgu: #8c5230;
-      --vurgu-koyu: #6f3e22;
-      --kenarlik: #e2d1be;
+      --metin-ana: #1a2536;
+      --metin-ikincil: #4a5b73;
+      --vurgu: #2b5b9e;
     }
 
     * {
@@ -29,38 +31,59 @@
     }
 
     header {
-      background-color: var(--ust-bant);
-      color: #fffaf4;
-      padding: 32px 20px;
+      background: linear-gradient(135deg, var(--lacivert-koyu), var(--lacivert-orta));
+      color: #ffffff;
+      padding: 40px 20px;
       text-align: center;
-      border-bottom: 4px solid var(--vurgu);
+      border-bottom: 4px solid #6b9bd1;
     }
 
     header h1 {
       margin: 0 0 8px 0;
-      font-size: 1.8rem;
+      font-size: 2rem;
+      letter-spacing: 0.3px;
     }
 
-    header p {
-      margin: 0;
-      color: #f3e5d6;
-      font-size: 1rem;
+    header .unvan {
+      margin: 0 auto 18px auto;
+      max-width: 650px;
+      color: #dce8f5;
+      font-size: 1.05rem;
+    }
+
+    .linkedin-buton {
+      display: inline-block;
+      background-color: #ffffff;
+      color: var(--lacivert-koyu);
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .linkedin-buton:hover {
+      background-color: var(--soft-mavi);
     }
 
     nav {
       background-color: var(--kart-bg);
-      border-bottom: 1px solid var(--kenarlik);
+      border-bottom: 1px solid var(--soft-mavi-kenar);
       padding: 12px 16px;
       text-align: center;
+      position: sticky;
+      top: 0;
     }
 
     nav a {
-      color: var(--vurgu-koyu);
+      color: var(--lacivert-orta);
       text-decoration: none;
       font-weight: 600;
       margin: 0 12px;
       display: inline-block;
       padding: 4px 0;
+      font-size: 0.95rem;
     }
 
     nav a:hover {
@@ -76,59 +99,59 @@
 
     .kart {
       background-color: var(--kart-bg);
-      border: 1px solid var(--kenarlik);
+      border: 1px solid var(--soft-mavi-kenar);
       border-radius: 12px;
-      padding: 22px;
+      padding: 24px;
       margin-bottom: 20px;
-      box-shadow: 0 2px 8px rgba(74, 44, 24, 0.05);
+      box-shadow: 0 3px 10px rgba(20, 40, 75, 0.05);
     }
 
     .kart h2 {
       margin-top: 0;
-      margin-bottom: 10px;
-      color: var(--vurgu-koyu);
+      margin-bottom: 12px;
+      color: var(--lacivert-koyu);
       font-size: 1.3rem;
+      border-bottom: 2px solid var(--soft-mavi);
+      padding-bottom: 8px;
     }
 
     .kart p {
       margin-top: 0;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       color: var(--metin-ikincil);
     }
 
-    .liste {
-      margin: 0;
-      padding-left: 20px;
-      color: var(--metin-ana);
+    .kart p:last-child {
+      margin-bottom: 0;
     }
 
-    .liste li {
-      margin-bottom: 10px;
-    }
-
-    .alinti {
-      background-color: #faf5ef;
+    .bilgi-satiri {
+      background-color: #f6f9fd;
       border-left: 4px solid var(--vurgu);
       padding: 12px 16px;
-      margin: 14px 0 0 0;
       border-radius: 0 8px 8px 0;
-      font-style: italic;
-      color: var(--metin-ikincil);
+      margin-top: 12px;
     }
 
-    .buton {
-      display: inline-block;
-      background-color: var(--vurgu);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 10px 16px;
-      border-radius: 8px;
+    .bilgi-satiri strong {
+      color: var(--lacivert-koyu);
+    }
+
+    .etiketler {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .etiket {
+      background-color: var(--soft-mavi);
+      color: var(--lacivert-koyu);
+      border: 1px solid var(--soft-mavi-kenar);
+      padding: 8px 16px;
+      border-radius: 20px;
       font-weight: 600;
-      margin-top: 8px;
-    }
-
-    .buton:hover {
-      background-color: var(--vurgu-koyu);
+      font-size: 0.95rem;
     }
 
     footer {
@@ -141,50 +164,55 @@
 </head>
 <body>
   <header>
-    <h1>Bir Fincan Kahve &amp; Kitap</h1>
-    <p>Sıcak bir kahve eşliğinde seçtiğim Türk edebiyatı klasikleri ve okuma notları</p>
+    <h1>Esma Büyük</h1>
+    <p class="unvan">İstanbul Sabahattin Zaim Üniversitesi — Sosyal Hizmet 2. Sınıf Öğrencisi</p>
+    <a class="linkedin-buton" href="https://www.linkedin.com/in/esma-büyük-72498a380" target="_blank" rel="noopener noreferrer">
+      LinkedIn Profilim
+    </a>
   </header>
 
   <nav>
-    <a href="#kitaplar">Kitap Önerileri</a>
-    <a href="#kahveler">Kahve Notları</a>
-    <a href="#hakkinda">Hakkında</a>
+    <a href="#beni-taniyin">Beni Tanıyın</a>
+    <a href="#egitim-hedef">Eğitim &amp; Kariyer Hedefi</a>
+    <a href="#beceriler">Beceriler</a>
+    <a href="#iletisim">İletişim</a>
   </nav>
 
   <main>
-    <section class="kart" id="kitaplar">
-      <h2>Kitap Önerileri</h2>
-      <p>Türk edebiyatından okurken derin izler bırakan favori kitaplarım:</p>
-      <ul class="liste">
-        <li><strong>Kürk Mantolu Madonna — Sabahattin Ali:</strong> İnsanın iç dünyasını, yalnızlığını ve sessiz bir sevdayı sade ama sarsıcı bir dille anlatan başyapıt.</li>
-        <li><strong>Saatleri Ayarlama Enstitüsü — Ahmet Hamdi Tanpınar:</strong> Doğu ile Batı arasında kalmış modernleşme sancılarını ince bir mizah ve ironiyle ele alan eşsiz bir roman.</li>
-        <li><strong>Tutunamayanlar — Oğuz Atay:</strong> Bireyin toplumla ve kendisiyle hesaplaşmasını çok katmanlı ve özgün bir anlatımla sunan kült eser.</li>
-        <li><strong>İnce Memed — Yaşar Kemal:</strong> Torosların doğasını, adalet arayışını ve insan direncini destansı bir üslupla anlatan unutulmaz bir hikâye.</li>
-      </ul>
-      <div class="alinti">
-        “Dünyada her şeye kıymet biçilebilir, ama insanın eserine kıymet biçilemez.” — Sabahattin Ali
+    <section class="kart" id="beni-taniyin">
+      <h2>Beni Tanıyın</h2>
+      <p>15 Mart 2006 tarihinde İstanbul'da doğdum; memleketim İstanbul, Silivri'dir. İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü 2. sınıf öğrencisi olarak lisans eğitimime devam etmekteyim.</p>
+      <div class="bilgi-satiri">
+        <strong>Doğum Tarihi &amp; Yer:</strong> 15 Mart 2006 — İstanbul (Silivri)
       </div>
     </section>
 
-    <section class="kart" id="kahveler">
-      <h2>Kahve Notları</h2>
-      <p>Kitap okurken en iyi eşlikçi olduğunu düşündüğüm kahve ve kitap eşleşmeleri:</p>
-      <ul class="liste">
-        <li><strong>Türk Kahvesi &amp; Kürk Mantolu Madonna:</strong> Ağır ağır yudumlanan orta şekerli bir Türk kahvesi, dingin ve duygusal anlatımlı romanların en güzel eşlikçisidir.</li>
-        <li><strong>Filtre Kahve &amp; Tutunamayanlar:</strong> Uzun soluklu ve dikkat isteyen okumalarda yumuşak içimli filtre kahve zihni taze tutar.</li>
-        <li><strong>Latte &amp; Saatleri Ayarlama Enstitüsü:</strong> Sütlü ve dengeli tadıyla keyifli akşamüstü okumalarına sıcaklık katar.</li>
-      </ul>
-      <a class="buton" href="#hakkinda">Sayfa Hakkında</a>
+    <section class="kart" id="egitim-hedef">
+      <h2>Eğitim &amp; Kariyer Hedefi</h2>
+      <p><strong>Lisans Eğitimi:</strong> İstanbul Sabahattin Zaim Üniversitesi — Sosyal Hizmet Bölümü (2. Sınıf)</p>
+      <p><strong>Uzmanlık &amp; Yüksek Lisans Hedefi:</strong> Öncelikli hedefim lisans bölümümü başarılı bir şekilde tamamladıktan sonra alanımdaki bilgi birikimimi artırmak ve bunu <strong>Yüksek Lisans</strong> eğitimi ile desteklemektir. Mesleki gelişimimi özellikle <strong>Aile ve Çocuk</strong> alanında derinleştirerek uzmanlaşmayı hedefliyorum.</p>
     </section>
 
-    <section class="kart" id="hakkinda">
-      <h2>Hakkında</h2>
-      <p>Bu web sitesi, Türk edebiyatının seçkin eserlerini ve kahve kültürünü bir araya getirmek amacıyla hazırlanmış kişisel web tasarımı ödevi sayfasıdır.</p>
+    <section class="kart" id="beceriler">
+      <h2>Beceriler &amp; Yetkinlikler</h2>
+      <p>Sosyal hizmet ve aile-çocuk çalışmaları odağında öne çıkan temel iletişim ve mesleki becerilerim:</p>
+      <div class="etiketler">
+        <span class="etiket">Empati</span>
+        <span class="etiket">Aktif Dinleme</span>
+      </div>
+    </section>
+
+    <section class="kart" id="iletisim">
+      <h2>İletişim</h2>
+      <p>Mesleki bağlantılar ve iletişim için LinkedIn profilim üzerinden bana ulaşabilirsiniz:</p>
+      <a class="linkedin-buton" style="background-color: #1f3c6d; color: #ffffff;" href="https://www.linkedin.com/in/esma-büyük-72498a380" target="_blank" rel="noopener noreferrer">
+        LinkedIn'de Görüntüle
+      </a>
     </section>
   </main>
 
   <footer>
-    Bir Fincan Kahve &amp; Kitap — GitHub Pages ile yayınlandı.
+    Esma Büyük — Kişisel CV &amp; Portföy Sayfası
   </footer>
 </body>
 </html>
