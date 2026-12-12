@@ -10,7 +10,7 @@
     <style>
         :root {
             --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #f4edea 45%, #e8eef5 100%);
-            --card-bg: rgba(255, 255, 255, 0.82);
+            --card-bg: rgba(255, 255, 255, 0.84);
             --card-border: rgba(255, 255, 255, 0.95);
             --primary: #2d3a4b;
             --accent: #b86b52;
@@ -40,7 +40,6 @@
             overflow-x: hidden;
         }
 
-        /* Arka plan yumuşak ışık efektleri */
         body::before, body::after {
             content: '';
             position: fixed;
@@ -71,7 +70,6 @@
             margin: 0 auto;
         }
 
-        /* Üst Profil Başlığı */
         header {
             text-align: center;
             margin-bottom: 44px;
@@ -105,7 +103,6 @@
             font-size: 1.05rem;
         }
 
-        /* Kart Yapısı */
         .card {
             background: var(--card-bg);
             backdrop-filter: blur(14px);
@@ -123,7 +120,6 @@
             box-shadow: var(--shadow-hover);
         }
 
-        /* Öne Çıkan İlk Kart (Beni Tanıyın) */
         .card-hero {
             background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(250, 241, 237, 0.88));
             border-left: 5px solid var(--accent);
@@ -157,7 +153,6 @@
             margin-bottom: 0;
         }
 
-        /* Manifesto Vurgu Kartı */
         .manifesto-card {
             background: linear-gradient(135deg, #2d3a4b 0%, #3f5268 100%);
             color: #ffffff;
@@ -187,7 +182,6 @@
             line-height: 1.85;
         }
 
-        /* Alıntı Kutusu (Doğan Cüceloğlu) */
         .quote-box {
             margin-top: 22px;
             padding: 20px 24px;
@@ -212,7 +206,6 @@
             display: block;
         }
 
-        /* İkili Grid Alanları */
         .grid-two {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -224,7 +217,6 @@
             margin-bottom: 0;
         }
 
-        /* Dil Bilgisi Etiketi */
         .lang-item {
             display: flex;
             align-items: center;
@@ -250,10 +242,10 @@
             font-weight: 600;
         }
 
-        /* LinkedIn Butonu */
-        .linkedin-btn {
+        .btn-primary, .linkedin-btn {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 10px;
             margin-top: 14px;
             padding: 12px 24px;
@@ -262,15 +254,86 @@
             text-decoration: none;
             font-weight: 600;
             font-size: 0.95rem;
+            border: none;
             border-radius: 12px;
+            cursor: pointer;
             transition: all 0.25s ease;
             box-shadow: 0 6px 18px rgba(45, 58, 75, 0.18);
         }
 
-        .linkedin-btn:hover {
+        .btn-primary:hover, .linkedin-btn:hover {
             transform: translateY(-2px);
             box-shadow: 0 10px 24px rgba(45, 58, 75, 0.26);
             background: linear-gradient(135deg, #b86b52 0%, #9c543d 100%);
+        }
+
+        /* Sosyal Farkındalık Testi */
+        .quiz-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(235, 243, 246, 0.88));
+            border: 1px solid rgba(74, 107, 111, 0.18);
+        }
+
+        .quiz-box {
+            margin-top: 18px;
+            padding: 24px;
+            background: rgba(255, 255, 255, 0.78);
+            border-radius: 18px;
+            border: 1px solid rgba(226, 232, 240, 0.9);
+        }
+
+        .quiz-progress {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--secondary-accent);
+            margin-bottom: 10px;
+            letter-spacing: 0.03em;
+        }
+
+        .quiz-question {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .quiz-options {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-choice {
+            flex: 1;
+            min-width: 130px;
+            padding: 13px 20px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(45, 58, 75, 0.16);
+            background: #ffffff;
+            color: var(--primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-choice:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .quiz-result-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .hidden {
+            display: none;
         }
 
         footer {
@@ -329,7 +392,7 @@
             </p>
         </section>
 
-        <!-- 4. EMPATİNİN EYLEME DÖKÜLMÜŞ HALİ (Senin metnin + oluşturulan başlık) -->
+        <!-- 4. EMPATİNİN EYLEME DÖKÜLMÜŞ HALİ -->
         <section class="card manifesto-card">
             <h2 class="section-title">Empatinin Eyleme Dökülmüş Hali</h2>
             <p>
@@ -394,11 +457,119 @@
             </section>
         </div>
 
+        <!-- 9. ETKİLEŞİMLİ SOSYAL FARKINDALIK TESTİ -->
+        <section class="card quiz-card">
+            <h2 class="section-title"><span class="dot"></span>Sosyal Farkındalık Mini Testi</h2>
+            <p>
+                Günlük yaşamda çevremizdeki insanlara ve farklı koşullara ne kadar duyarlıyız? 8 soruluk kısa soruları **Evet** veya **Hayır** olarak yanıtlayarak kendi farkındalık yolculuğuna küçük bir göz atabilirsin.
+            </p>
+
+            <button type="button" id="startQuizBtn" class="btn-primary">Soruları Aç</button>
+
+            <div id="quizContainer" class="quiz-box hidden">
+                <div id="questionArea">
+                    <div class="quiz-progress" id="quizProgress">Soru 1 / 8</div>
+                    <div class="quiz-question" id="quizQuestion"></div>
+                    <div class="quiz-options">
+                        <button type="button" class="btn-choice" data-answer="evet">Evet</button>
+                        <button type="button" class="btn-choice" data-answer="hayir">Hayır</button>
+                    </div>
+                </div>
+
+                <div id="resultArea" class="hidden">
+                    <div class="quiz-result-title" id="resultTitle"></div>
+                    <p id="resultText"></p>
+                    <button type="button" id="restartQuizBtn" class="btn-primary">Testi Tekrar Çöz</button>
+                </div>
+            </div>
+        </section>
+
         <footer>
             <p>© 2026 Esma Büyük • Tüm Hakları Saklıdır.</p>
         </footer>
     </div>
 
+    <script>
+        const questions = [
+            "Karşımdaki kişiyi hemen yargılamadan önce yaşadığı koşulları anlamaya çalışır mıyım?",
+            "Biri zor bir durumdan bahsederken çözüm üretmeye koşmadan önce onu gerçekten dinler miyim?",
+            "Çevremde görünmeyen ya da sesi az çıkan kişilerin (çocuklar, yaşlılar, engelli bireyler vb.) yaşadığı zorlukların farkında mıyım?",
+            "Kendi alışkanlıklarımın ve bakış açımın başkaları için her zaman geçerli olmayabileceğini kabul eder miyim?",
+            "Toplumsal eşitsizlikler veya haksızlıklar karşısında 'bana dokunmayan yılan bin yaşasın' demeden düşünebilir miyim?",
+            "Farklı yaşam tarzlarına ve düşüncelere sahip insanlarla saygıya dayalı iletişim kurmaya özen gösterir miyim?",
+            "Birinin davranışının arkasında yatan duygusal ya da çevresel nedenleri merak eder miyim?",
+            "Sosyal duyarlılığımı yalnızca sözde bırakmayıp günlük davranışlarıma da yansıtmaya çalışır mıyım?"
+        ];
+
+        let currentIndex = 0;
+        let yesCount = 0;
+
+        const startBtn = document.getElementById("startQuizBtn");
+        const quizContainer = document.getElementById("quizContainer");
+        const questionArea = document.getElementById("questionArea");
+        const resultArea = document.getElementById("resultArea");
+        const progressEl = document.getElementById("quizProgress");
+        const questionEl = document.getElementById("quizQuestion");
+        const resultTitleEl = document.getElementById("resultTitle");
+        const resultTextEl = document.getElementById("resultText");
+        const restartBtn = document.getElementById("restartQuizBtn");
+        const choiceButtons = document.querySelectorAll(".btn-choice");
+
+        function renderQuestion() {
+            progressEl.textContent = `Soru ${currentIndex + 1} / ${questions.length}`;
+            questionEl.textContent = questions[currentIndex];
+        }
+
+        function showResult() {
+            questionArea.classList.add("hidden");
+            resultArea.classList.remove("hidden");
+
+            if (yesCount >= 6) {
+                resultTitleEl.textContent = `Yüksek Sosyal Duyarlılık (${yesCount} / 8 Evet)`;
+                resultTextEl.textContent = "Çevrendeki insanların duygularına ve toplumsal koşullara karşı oldukça hassas bir bakış açın var. Empati ve gözlem gücünü günlük ilişkilerinde bilinçli şekilde kullanman çok kıymetli.";
+            } else if (yesCount >= 3) {
+                resultTitleEl.textContent = `Gelişime Açık Farkındalık (${yesCount} / 8 Evet)`;
+                resultTextEl.textContent = "Sosyal farkındalığın pek çok noktada kendini gösteriyor; bazı durumlarda ise kendi bakış açının ötesine geçmek için durup düşünmeye alan açabilirsin. Küçük adımlar bile büyük farklar yaratır.";
+            } else {
+                resultTitleEl.textContent = `Yeni Bir Bakış Kapısı (${yesCount} / 8 Evet)`;
+                resultTextEl.textContent = "Bu sorular, günlük hayatta fark etmeden geçtiğimiz pek çok insani detayı yeniden görmeye başlamak için güzel bir başlangıç. Kendini yargılamadan sormaya devam etmek bile farkındalığın ilk adımıdır.";
+            }
+        }
+
+        startBtn.addEventListener("click", () => {
+            currentIndex = 0;
+            yesCount = 0;
+            resultArea.classList.add("hidden");
+            questionArea.classList.remove("hidden");
+            quizContainer.classList.remove("hidden");
+            startBtn.classList.add("hidden");
+            renderQuestion();
+        });
+
+        choiceButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                if (btn.dataset.answer === "evet") {
+                    yesCount++;
+                }
+                currentIndex++;
+                if (currentIndex < questions.length) {
+                    renderQuestion();
+                } else {
+                    showResult();
+                }
+            });
+        });
+
+        restartBtn.addEventListener("click", () => {
+            currentIndex = 0;
+            yesCount = 0;
+            resultArea.classList.add("hidden");
+            questionArea.classList.remove("hidden");
+            renderQuestion();
+        });
+    </script>
+
 </body>
 </html>
+
 
