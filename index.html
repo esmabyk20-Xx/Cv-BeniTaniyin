@@ -317,22 +317,8 @@
             cursor: pointer;
             outline: none;
             -webkit-tap-highlight-color: transparent;
-            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-        }
-
-        @media (hover: hover) {
-            .btn-choice:hover {
-                border-color: var(--accent);
-                background: var(--accent-soft);
-                color: var(--accent);
-                transform: translateY(-1px);
-            }
-        }
-
-        .btn-choice:active {
-            border-color: var(--accent);
-            background: var(--accent-soft);
-            color: var(--accent);
+            user-select: none;
+            -webkit-user-select: none;
         }
 
         .quiz-result-title {
@@ -513,6 +499,7 @@
 
         let currentIndex = 0;
         let yesCount = 0;
+        let isTransitioning = false;
 
         const startBtn = document.getElementById("startQuizBtn");
         const quizContainer = document.getElementById("quizContainer");
@@ -547,9 +534,9 @@
         }
 
         startBtn.addEventListener("click", () => {
-            startBtn.blur();
             currentIndex = 0;
             yesCount = 0;
+            isTransitioning = false;
             resultArea.classList.add("hidden");
             questionArea.classList.remove("hidden");
             quizContainer.classList.remove("hidden");
@@ -559,23 +546,32 @@
 
         choiceButtons.forEach((btn) => {
             btn.addEventListener("click", () => {
-                btn.blur();
+                if (isTransitioning) return;
+                isTransitioning = true;
+
                 if (btn.dataset.answer === "evet") {
                     yesCount++;
                 }
                 currentIndex++;
+
                 if (currentIndex < questions.length) {
-                    renderQuestion();
+                    questionArea.classList.add("hidden");
+                    setTimeout(() => {
+                        renderQuestion();
+                        questionArea.classList.remove("hidden");
+                        isTransitioning = false;
+                    }, 180);
                 } else {
+                    isTransitioning = false;
                     showResult();
                 }
             });
         });
 
         restartBtn.addEventListener("click", () => {
-            restartBtn.blur();
             currentIndex = 0;
             yesCount = 0;
+            isTransitioning = false;
             resultArea.classList.add("hidden");
             questionArea.classList.remove("hidden");
             renderQuestion();
@@ -584,6 +580,3 @@
 
 </body>
 </html>
- 
-
-
