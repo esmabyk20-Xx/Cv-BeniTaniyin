@@ -1,505 +1,404 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Esma Büyük | Sosyal Hizmet Öğrencisi</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --gece-laciverti: #091933;
-      --kraliyet-mavisi: #1d4ed8;
-      --safir-vurgu: #0284c7;
-      --buz-mavisi: #dbeafe;
-      --buz-acik: #eff6ff;
-      --celik-grisi: #475569;
-      --sis-grisi: #cbd5e1;
-      --zemin-acik: #f1f5f9;
-      --zemin-orta: #e2e8f0;
-      --metin-koyu: #0f172a;
-      --beyaz: #ffffff;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esma Büyük | Sosyal Hizmet Öğrencisi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #f4edea 45%, #e8eef5 100%);
+            --card-bg: rgba(255, 255, 255, 0.82);
+            --card-border: rgba(255, 255, 255, 0.95);
+            --primary: #2d3a4b;
+            --accent: #b86b52;
+            --accent-soft: #f6e7e2;
+            --secondary-accent: #4a6b6f;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --shadow-soft: 0 12px 32px -8px rgba(45, 58, 75, 0.08);
+            --shadow-hover: 0 18px 40px -10px rgba(184, 107, 82, 0.14);
+        }
 
-    * {
-      box-sizing: border-box;
-    }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    html {
-      scroll-behavior: smooth;
-    }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.75;
+            min-height: 100vh;
+            padding: 40px 20px 80px;
+            position: relative;
+            overflow-x: hidden;
+        }
 
-    body {
-      margin: 0;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background:
-        radial-gradient(circle at 10% 6%, rgba(29, 78, 216, 0.13), transparent 36%),
-        radial-gradient(circle at 90% 14%, rgba(2, 132, 199, 0.12), transparent 38%),
-        linear-gradient(180deg, var(--zemin-acik) 0%, var(--zemin-orta) 100%);
-      color: var(--metin-koyu);
-      line-height: 1.75;
-      min-height: 100vh;
-    }
+        /* Arka plan yumuşak ışık efektleri */
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: -1;
+            pointer-events: none;
+        }
 
-    header {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, var(--gece-laciverti) 0%, #153166 52%, var(--kraliyet-mavisi) 100%);
-      color: var(--beyaz);
-      padding: 56px 22px 50px;
-      text-align: center;
-      border-bottom: 4px solid var(--buz-mavisi);
-      box-shadow: 0 14px 34px rgba(9, 25, 51, 0.24);
-    }
+        body::before {
+            width: 420px;
+            height: 420px;
+            background: rgba(226, 174, 156, 0.25);
+            top: -100px;
+            right: -80px;
+        }
 
-    header::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 0%, rgba(219, 234, 254, 0.18), transparent 62%);
-      pointer-events: none;
-    }
+        body::after {
+            width: 380px;
+            height: 380px;
+            background: rgba(163, 196, 204, 0.25);
+            bottom: -80px;
+            left: -80px;
+        }
 
-    .rozet {
-      position: relative;
-      z-index: 1;
-      display: inline-block;
-      background-color: var(--buz-mavisi);
-      color: var(--gece-laciverti);
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.9px;
-      text-transform: uppercase;
-      padding: 6px 16px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 14px rgba(9, 25, 51, 0.28);
-    }
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
 
-    header h1 {
-      position: relative;
-      z-index: 1;
-      margin: 0 0 10px 0;
-      font-size: 2.35rem;
-      font-weight: 800;
-      letter-spacing: -0.4px;
-    }
+        /* Üst Profil Başlığı */
+        header {
+            text-align: center;
+            margin-bottom: 44px;
+            padding: 20px 10px;
+        }
 
-    header .unvan {
-      position: relative;
-      z-index: 1;
-      margin: 0 auto 24px auto;
-      max-width: 700px;
-      color: var(--buz-mavisi);
-      font-size: 1.05rem;
-      font-weight: 500;
-    }
+        .badge {
+            display: inline-block;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
 
-    .linkedin-buton {
-      position: relative;
-      z-index: 1;
-      display: inline-block;
-      background-color: var(--beyaz);
-      color: var(--gece-laciverti);
-      text-decoration: none;
-      padding: 12px 24px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      border: 1px solid var(--buz-mavisi);
-      box-shadow: 0 6px 18px rgba(9, 25, 51, 0.24);
-      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-    }
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
 
-    .linkedin-buton:hover {
-      background-color: var(--buz-mavisi);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(9, 25, 51, 0.28);
-    }
+        header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
 
-    nav {
-      background-color: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--sis-grisi);
-      padding: 10px 14px;
-      text-align: center;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      box-shadow: 0 4px 16px rgba(9, 25, 51, 0.06);
-    }
+        /* Kart Yapısı */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--card-border);
+            border-radius: 22px;
+            padding: 34px 38px;
+            margin-bottom: 26px;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
 
-    nav a {
-      color: var(--celik-grisi);
-      text-decoration: none;
-      font-weight: 700;
-      margin: 3px 5px;
-      display: inline-block;
-      padding: 7px 13px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
 
-    nav a:hover {
-      background-color: var(--buz-mavisi);
-      color: var(--gece-laciverti);
-    }
+        /* Öne Çıkan İlk Kart (Beni Tanıyın) */
+        .card-hero {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(250, 241, 237, 0.88));
+            border-left: 5px solid var(--accent);
+        }
 
-    main {
-      max-width: 860px;
-      margin: 34px auto;
-      padding: 0 18px;
-    }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem;
+            color: var(--primary);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
 
-    .kart {
-      position: relative;
-      overflow: hidden;
-      background-color: var(--beyaz);
-      border: 1px solid var(--sis-grisi);
-      border-radius: 20px;
-      padding: 28px;
-      margin-bottom: 24px;
-      box-shadow: 0 10px 28px rgba(9, 25, 51, 0.07);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-    }
+        .section-title span.dot {
+            width: 9px;
+            height: 9px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            display: inline-block;
+        }
 
-    .kart::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 5px;
-      background: linear-gradient(90deg, var(--gece-laciverti), var(--kraliyet-mavisi), var(--safir-vurgu), var(--buz-mavisi));
-    }
+        p {
+            font-size: 1.02rem;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
 
-    .kart:hover {
-      transform: translateY(-3px);
-      border-color: #93c5fd;
-      box-shadow: 0 16px 34px rgba(9, 25, 51, 0.11);
-    }
+        p:last-child {
+            margin-bottom: 0;
+        }
 
-    .kart h2 {
-      margin-top: 2px;
-      margin-bottom: 16px;
-      color: var(--gece-laciverti);
-      font-size: 1.28rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      padding-bottom: 11px;
-      border-bottom: 1px solid var(--zemin-orta);
-    }
+        /* Manifesto Vurgu Kartı */
+        .manifesto-card {
+            background: linear-gradient(135deg, #2d3a4b 0%, #3f5268 100%);
+            color: #ffffff;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
 
-    .kart h2::before {
-      content: "";
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
-      background-color: var(--kraliyet-mavisi);
-      box-shadow: 0 0 0 4px var(--buz-mavisi);
-      flex-shrink: 0;
-    }
+        .manifesto-card::after {
+            content: '“';
+            font-family: 'Playfair Display', serif;
+            font-size: 9rem;
+            color: rgba(255, 255, 255, 0.07);
+            position: absolute;
+            top: -20px;
+            right: 24px;
+            line-height: 1;
+        }
 
-    .kart p {
-      margin-top: 0;
-      margin-bottom: 13px;
-      color: var(--celik-grisi);
-      font-size: 0.98rem;
-    }
+        .manifesto-card .section-title {
+            color: #f6d5c9;
+        }
 
-    .kart p:last-child {
-      margin-bottom: 0;
-    }
+        .manifesto-card p {
+            color: #f1f5f9;
+            font-size: 1.08rem;
+            line-height: 1.85;
+        }
 
-    .kart strong {
-      color: var(--gece-laciverti);
-    }
+        /* Alıntı Kutusu (Doğan Cüceloğlu) */
+        .quote-box {
+            margin-top: 22px;
+            padding: 20px 24px;
+            background: linear-gradient(to right, rgba(184, 107, 82, 0.09), rgba(74, 107, 111, 0.05));
+            border-left: 4px solid var(--accent);
+            border-radius: 0 14px 14px 0;
+        }
 
-    .bilgi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 13px;
-      margin-top: 16px;
-    }
+        .quote-box blockquote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
 
-    .bilgi-kutu {
-      background-color: var(--buz-acik);
-      border: 1px solid var(--buz-mavisi);
-      border-left: 4px solid var(--kraliyet-mavisi);
-      padding: 14px 16px;
-      border-radius: 13px;
-    }
+        .quote-box cite {
+            font-style: normal;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent);
+            display: block;
+        }
 
-    .bilgi-kutu span {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.55px;
-      color: var(--celik-grisi);
-      margin-bottom: 4px;
-    }
+        /* İkili Grid Alanları */
+        .grid-two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 26px;
+        }
 
-    .bilgi-kutu strong {
-      font-size: 0.96rem;
-      color: var(--gece-laciverti);
-    }
+        .grid-two .card {
+            margin-bottom: 0;
+        }
 
-    .bolum-sutunlari {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 14px;
-    }
+        /* Dil Bilgisi Etiketi */
+        .lang-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(248, 250, 252, 0.9);
+            padding: 14px 18px;
+            border-radius: 14px;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            margin-top: 8px;
+        }
 
-    .alt-panel {
-      background-color: var(--zemin-acik);
-      border: 1px solid var(--sis-grisi);
-      border-top: 3px solid var(--safir-vurgu);
-      border-radius: 14px;
-      padding: 16px 18px;
-    }
+        .lang-name {
+            font-weight: 600;
+            color: var(--primary);
+        }
 
-    .alt-panel h3 {
-      margin: 0 0 8px 0;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--gece-laciverti);
-    }
+        .lang-level {
+            font-size: 0.88rem;
+            background: var(--accent-soft);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-weight: 600;
+        }
 
-    .alt-panel p {
-      margin: 0;
-      font-size: 0.93rem;
-      color: var(--celik-grisi);
-    }
+        /* LinkedIn Butonu */
+        .linkedin-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 14px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #2d3a4b 0%, #4a6b6f 100%);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 12px;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 18px rgba(45, 58, 75, 0.18);
+        }
 
-    .alinti-kart {
-      position: relative;
-      background: linear-gradient(135deg, var(--gece-laciverti) 0%, #173466 65%, #1e40af 100%);
-      color: var(--beyaz);
-      border: 1px solid rgba(219, 234, 254, 0.35);
-      border-radius: 20px;
-      padding: 30px 32px;
-      margin-bottom: 24px;
-      box-shadow: 0 14px 32px rgba(9, 25, 51, 0.18);
-    }
+        .linkedin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(45, 58, 75, 0.26);
+            background: linear-gradient(135deg, #b86b52 0%, #9c543d 100%);
+        }
 
-    .alinti-etiket {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.85px;
-      color: var(--buz-mavisi);
-      background-color: rgba(255, 255, 255, 0.12);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
 
-    .alinti-kart blockquote {
-      margin: 0 0 12px 0;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-style: italic;
-      font-size: 1.52rem;
-      font-weight: 600;
-      line-height: 1.42;
-      color: var(--beyaz);
-    }
-
-    .alinti-kaynak {
-      margin: 0;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--buz-mavisi);
-    }
-
-    .hedef-vurgusu {
-      background-color: var(--buz-acik);
-      border: 1px solid var(--buz-mavisi);
-      border-left: 4px solid var(--kraliyet-mavisi);
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin-top: 12px;
-    }
-
-    .etiketler {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    .etiket {
-      background: linear-gradient(135deg, var(--buz-mavisi) 0%, #e0edff 100%);
-      color: var(--gece-laciverti);
-      border: 1px solid #93c5fd;
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.93rem;
-      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.12);
-    }
-
-    .iletisim-kutu {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      background: linear-gradient(120deg, var(--buz-acik) 0%, var(--zemin-acik) 100%);
-      border: 1px solid var(--sis-grisi);
-      border-radius: 15px;
-      padding: 18px 20px;
-      margin-top: 8px;
-    }
-
-    .iletisim-kutu p {
-      margin: 0;
-      max-width: 490px;
-      color: var(--celik-grisi);
-    }
-
-    .buton-koyu {
-      background: linear-gradient(135deg, var(--gece-laciverti), var(--kraliyet-mavisi));
-      color: var(--beyaz);
-      border: none;
-    }
-
-    .buton-koyu:hover {
-      background: linear-gradient(135deg, var(--kraliyet-mavisi), var(--safir-vurgu));
-      color: var(--beyaz);
-    }
-
-    footer {
-      text-align: center;
-      padding: 26px 18px 38px;
-      color: var(--celik-grisi);
-      font-size: 0.88rem;
-      font-weight: 500;
-    }
-
-    @media (max-width: 680px) {
-      header {
-        padding: 42px 18px 38px;
-      }
-
-      header h1 {
-        font-size: 1.85rem;
-      }
-
-      .kart,
-      .alinti-kart {
-        padding: 22px 18px;
-        border-radius: 16px;
-      }
-
-      .alinti-kart blockquote {
-        font-size: 1.32rem;
-      }
-
-      .bilgi-grid,
-      .bolum-sutunlari {
-        grid-template-columns: 1fr;
-      }
-
-      nav a {
-        margin: 2px 3px;
-        padding: 6px 9px;
-        font-size: 0.82rem;
-      }
-    }
-  </style>
+        @media (max-width: 720px) {
+            header h1 {
+                font-size: 2.15rem;
+            }
+            .card {
+                padding: 26px 22px;
+            }
+            .grid-two {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
-  <header>
-    <div class="rozet">Kişisel CV &amp; Portföy</div>
-    <h1>Esma Büyük</h1>
-    <p class="unvan">İstanbul Sabahattin Zaim Üniversitesi — Sosyal Hizmet 2. Sınıf Öğrencisi</p>
-    <a class="linkedin-buton" href="https://www.linkedin.com/in/esma-büyük-72498a380" target="_blank" rel="noopener noreferrer">
-      LinkedIn Profilim
-    </a>
-  </header>
 
-  <nav>
-    <a href="#beni-taniyin">Beni Tanıyın</a>
-    <a href="#sosyal-hizmet">Sosyal Hizmet</a>
-    <a href="#egitim-hedef">Eğitim &amp; Hedef</a>
-    <a href="#beceriler">Beceriler</a>
-    <a href="#iletisim">İletişim</a>
-  </nav>
+    <div class="container">
+        <header>
+            <span class="badge">Sosyal Hizmet Öğrencisi</span>
+            <h1>Esma Büyük</h1>
+            <p>İstanbul Sabahattin Zaim Üniversitesi • İnsan Odaklı Yaklaşım ve Toplumsal Refah</p>
+        </header>
 
-  <main>
-    <section class="kart" id="beni-taniyin">
-      <h2>Beni Tanıyın</h2>
-      <p>15 Mart 2006 tarihinde İstanbul'da doğdum; memleketim İstanbul, Silivri'dir. İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü 2. sınıf öğrencisi olarak lisans eğitimime devam etmekteyim.</p>
-      <div class="bilgi-grid">
-        <div class="bilgi-kutu">
-          <span>Doğum Tarihi</span>
-          <strong>15 Mart 2006</strong>
+        <!-- 1. EN BAŞTA: BENİ TANIYIN -->
+        <section class="card card-hero">
+            <h2 class="section-title"><span class="dot"></span>Beni Tanıyın</h2>
+            <p>
+                15 Mart 2006'da İstanbul'da doğdum, aslen Silivriliyim. 2025 tarihinde İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet bölümünde eğitimime başladım. Şu anda öğrenim sürecime 2. sınıf olarak devam etmekteyim.
+            </p>
+        </section>
+
+        <!-- 2. HEDEFLERİM -->
+        <section class="card">
+            <h2 class="section-title"><span class="dot"></span>Hedeflerim</h2>
+            <p>
+                Eğitim hayatım boyunca net bir meslek hedefim olmadı; fakat eğitim alacağım bölümde hep öğrenmem gerekenin daha fazlasını öğrenme hedefim oldu. Bu sebeple lisans öğrenimimi tamamladıktan sonra yüksek lisans hedefimi gerçekleştirmek için çaba sarf ediyorum.
+            </p>
+        </section>
+
+        <!-- 3. MESLEKİ BAKIŞ -->
+        <section class="card">
+            <h2 class="section-title"><span class="dot"></span>Mesleki Bakış</h2>
+            <p>
+                Birinci sınıfın ikinci döneminde aldığım Sosyal Hizmet Alanları dersi, mesleğe bakışımı gerçekten şekillendirdi. Özellikle çocuk refahı ve koruma sistemlerini incelerken, teorinin sahada ne kadar kritik olduğunu fark ettim.
+            </p>
+            <p>
+                Şimdi hedefim; bu derste öğrendiğim farklı uygulama alanlarını ve yaklaşımları pratiğe dökmek, çocukların haklarını korumaya ve gelişimlerini desteklemeye odaklanan projelerde yer almak.
+            </p>
+        </section>
+
+        <!-- 4. EMPATİNİN EYLEME DÖKÜLMÜŞ HALİ (Senin metnin + oluşturulan başlık) -->
+        <section class="card manifesto-card">
+            <h2 class="section-title">Empatinin Eyleme Dökülmüş Hali</h2>
+            <p>
+                Sosyal hizmet sadece bir iş değil; bu empatinin eyleme dökülmüş halidir. Başkası dinlemek istemediğinde sen dinliyorsun, kaosun içinde yol gösteriyorsun, sesi olmayanlar için mücadele ediyorsun. Bir sosyal çalışmacı; hikaye, mücadele ve güç taşır.
+            </p>
+        </section>
+
+        <!-- 5. SAHADAKİ DURUŞUM VE İLETİŞİM İLKELERİM + DOĞAN CÜCELOĞLU SÖZÜ -->
+        <section class="card">
+            <h2 class="section-title"><span class="dot"></span>Sahadaki Duruşum ve İletişim İlkelerim</h2>
+            <p>
+                İleride mesleğimi icra ederken dikkat edeceğim en temel unsurlar; sıcakkanlı bir yaklaşımla empati kurarak, güvene dayalı ve sağlıklı bir iletişim sürecini benimsemektir.
+            </p>
+
+            <div class="quote-box">
+                <blockquote>“Birine verdiğiniz değer, onun ruhuna vereceğiniz en güzel hediyedir.”</blockquote>
+                <cite>— Doğan Cüceloğlu</cite>
+            </div>
+        </section>
+
+        <!-- 6. MESLEKİ TANIM VE YAKLAŞIM -->
+        <section class="card">
+            <h2 class="section-title"><span class="dot"></span>Mesleki Tanım ve Yaklaşım</h2>
+            <p>
+                Sosyal hizmet; bireyi yalnızca tek başına değil, içinde yaşadığı aile, çevre ve toplumsal koşullarla bir bütün olarak ele alan hak temelli bir meslektir. Bu yaklaşımda temel amaç, kişiye hazır çözümler sunmaktan ziyade onun kendi potansiyelini keşfetmesini sağlamak, kriz anlarında yanında durmak ve yaşam kalitesini güçlendirmektir.
+            </p>
+        </section>
+
+        <!-- 7. BÖLÜMÜN TOPLUMSAL ÖNEMİ & TÜRKİYE'DE SOSYAL HİZMETİN ÖNEMİ -->
+        <div class="grid-two">
+            <section class="card">
+                <h2 class="section-title"><span class="dot"></span>Bölümün Toplumsal Önemi</h2>
+                <p>
+                    Sosyal hizmet bölümü, toplumda görünmeyen ya da sesi duyulmayan kesimlerin haklarını savunarak sosyal adaletin sağlanmasına katkıda bulunur. Çocuklardan yaşlılara, engelli bireylerden dezavantajlı ailelere kadar geniş bir yelpazede toplumsal dayanışmayı ve refahı güçlendirir.
+                </p>
+            </section>
+
+            <section class="card">
+                <h2 class="section-title"><span class="dot"></span>Türkiye'de Sosyal Hizmetin Önemi</h2>
+                <p>
+                    Türkiye'de sosyal hizmet, hızla değişen toplumsal dinamikler içinde kritik bir denge unsurudur. Hızlı kentleşme, göç ve dönüşen aile yapısı karşısında koruyucu ve önleyici mekanizmaların kurulması, fırsat eşitliğinin sağlanması ve refahın tabana yayılması noktasında hayati bir köprü görevi görür.
+                </p>
+            </section>
         </div>
-        <div class="bilgi-kutu">
-          <span>Doğum Yeri / Memleket</span>
-          <strong>İstanbul — Silivri</strong>
+
+        <!-- 8. DİL BİLGİSİ & LINKEDIN HESABIM -->
+        <div class="grid-two">
+            <section class="card">
+                <h2 class="section-title"><span class="dot"></span>Dil Bilgisi</h2>
+                <div class="lang-item">
+                    <span class="lang-name">İngilizce</span>
+                    <span class="lang-level">Başlangıç Düzeyinde Yetkinlik</span>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2 class="section-title"><span class="dot"></span>LinkedIn Hesabım</h2>
+                <p>Mesleki gelişimimi ve alandaki güncel çalışmaları takip ettiğim profilime buradan ulaşabilirsiniz.</p>
+                <a href="https://www.linkedin.com/in/esma-büyük-72498a380?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener noreferrer" class="linkedin-btn">
+                    LinkedIn Profilime Git →
+                </a>
+            </section>
         </div>
-      </div>
-    </section>
 
-    <section class="kart" id="sosyal-hizmet">
-      <h2>Sosyal Hizmet Nedir ve Neden Önemlidir?</h2>
-      <p>Sosyal hizmet; bireylerin, ailelerin, grupların ve toplulukların yaşam kalitesini yükseltmeyi, sosyal işlevselliği güçlendirmeyi ve insan hakları ile sosyal adaleti temel almayı amaçlayan uygulama ve bilim disiplinidir.</p>
-      <div class="bolum-sutunlari">
-        <div class="alt-panel">
-          <h3>Mesleki Tanım &amp; Yaklaşım</h3>
-          <p>İnsanı çevresi içinde bütüncül bir sistem olarak ele alır; karşılaşılan psikososyal, ekonomik ve toplumsal güçlüklerde güçlendirme ve hak temelli destek sunar.</p>
-        </div>
-        <div class="alt-panel">
-          <h3>Bölümün Toplumsal Önemi</h3>
-          <p>Koruyucu ve önleyici çalışmalarla risk altındaki kesimlere erken destek sağlar, aile yapısını güçlendirir ve daha kapsayıcı, dayanışmacı bir toplum inşa edilmesine katkı sunar.</p>
-        </div>
-      </div>
-    </section>
+        <footer>
+            <p>© 2026 Esma Büyük • Tüm Hakları Saklıdır.</p>
+        </footer>
+    </div>
 
-    <section class="alinti-kart" aria-label="Mesleki Alıntı">
-      <div class="alinti-etiket">Mesleki İlham</div>
-      <blockquote>"İnsana dokunan her gerçek destek, yalnızca bir anı değil; bir yaşamın yeniden filizlenme ihtimalini büyütür."</blockquote>
-      <p class="alinti-kaynak">Sosyal Hizmet &amp; Aile-Çocuk Perspektifi</p>
-    </section>
-
-    <section class="kart" id="egitim-hedef">
-      <h2>Eğitim &amp; Kariyer Hedefi</h2>
-      <p><strong>Lisans Eğitimi:</strong> İstanbul Sabahattin Zaim Üniversitesi — Sosyal Hizmet Bölümü (2. Sınıf)</p>
-      <div class="hedef-vurgusu">
-        <p><strong>Uzmanlık &amp; Yüksek Lisans Hedefi:</strong> Öncelikli hedefim lisans bölümümü başarılı bir şekilde tamamladıktan sonra alanımdaki bilgi birikimimi artırmak ve bunu <strong>Yüksek Lisans</strong> eğitimi ile desteklemektir. Mesleki gelişimimi özellikle <strong>Aile ve Çocuk</strong> alanında derinleştirerek uzmanlaşmayı hedefliyorum.</p>
-      </div>
-    </section>
-
-    <section class="kart" id="beceriler">
-      <h2>Beceriler &amp; Yetkinlikler</h2>
-      <p>Sosyal hizmet ve aile-çocuk çalışmaları odağında öne çıkan temel iletişim ve mesleki becerilerim:</p>
-      <div class="etiketler">
-        <span class="etiket">Empati</span>
-        <span class="etiket">Aktif Dinleme</span>
-      </div>
-    </section>
-
-    <section class="kart" id="iletisim">
-      <h2>İletişim</h2>
-      <div class="iletisim-kutu">
-        <p>Mesleki bağlantılar ve iletişim için LinkedIn profilim üzerinden bana ulaşabilirsiniz.</p>
-        <a class="linkedin-buton buton-koyu" href="https://www.linkedin.com/in/esma-büyük-72498a380" target="_blank" rel="noopener noreferrer">
-          LinkedIn'de Görüntüle
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    Esma Büyük — Kişisel CV &amp; Portföy Sayfası
-  </footer>
 </body>
 </html>
+
